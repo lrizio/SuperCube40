@@ -13,8 +13,7 @@ Firmware version 0.38.0.
 |---|---|
 | [`SuperCube40 User Guide.pdf`](SuperCube40%20User%20Guide.pdf) | every screen, the wiring, the caller map, your station settings, the browser page, troubleshooting |
 | `source/` | the firmware (PlatformIO project, env `cube40`) |
-
-There is no ready-built firmware: build it from source as below.
+| [Releases](https://github.com/lrizio/SuperCube40/releases) | ready-built firmware: a full image and an app-only image |
 
 ## Wiring
 
@@ -32,6 +31,17 @@ work from 3.3 V on pin 1. Duplex operation is not supported.
 
 Optional, and not yet tried with a battery: an INA219 current sensor on the I2C pins (GPIO16 SDA, GPIO15 SCL, address 0x40) in the
 battery's + lead, for the power page.
+
+## Install a ready-built firmware
+
+From the [latest release](https://github.com/lrizio/SuperCube40/releases/latest), with Python and esptool (`python -m pip install esptool`):
+
+```
+python -m esptool --chip esp32s3 --port COMn write_flash 0x0 SuperCube40-v0.38.0-full.bin
+```
+
+The full image starts the unit with factory settings. To update a unit that already runs SuperCube40, write the app image at `0x10000`
+instead, or upload it on the web page (System tab, Firmware update): your settings are kept.
 
 ## Build from source (Windows)
 
