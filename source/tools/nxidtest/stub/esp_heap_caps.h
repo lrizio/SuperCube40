@@ -1,0 +1,4 @@
+#pragma once
+#define MALLOC_CAP_SPIRAM 0
+#define heap_caps_malloc(n, c) malloc(n)
+#define heap_caps_calloc(a, b, c) calloc(a, b)
